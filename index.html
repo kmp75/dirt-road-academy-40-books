@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirt Road Academy – 40 Bücher | Educational Micro-Site</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --card: #243044;
+  --accent: #3b82f6;
+  --accent2: #10b981;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); }
+header h1 { font-size: 1.6rem; font-weight: 700; }
+header p { color: var(--muted); margin-top: 0.3rem; font-size: 0.95rem; }
+.container { display: flex; max-width: 1400px; margin: 0 auto; }
+.sidebar { width: 280px; background: var(--surface); border-right: 1px solid var(--border); height: calc(100vh - 80px); overflow-y: auto; position: sticky; top: 0; }
+.book-btn { display: block; width: 100%; text-align: left; padding: 0.7rem 1rem; background: none; border: none; color: var(--text); border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.85rem; transition: background 0.15s; }
+.book-btn:hover, .book-btn.active { background: #2d3b55; color: white; }
+.book-btn .num { color: var(--accent); font-weight: 600; margin-right: 0.5rem; }
+.main { flex: 1; padding: 2rem; overflow-y: auto; height: calc(100vh - 80px); }
+.section { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+.section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; color: var(--accent); }
+.mini { background: #1e3a5f; border-left: 4px solid var(--accent); }
+.longer { background: #1a2e28; }
+.practical { background: #2a2438; }
+.takeaways { background: #1e2a1e; border-left: 4px solid var(--accent2); }
+.takeaways ol { margin-left: 1.2rem; }
+.takeaways li { margin: 0.4rem 0; }
+.interactive { background: #1a2530; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+.slider-row { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; }
+.slider-row input[type=range] { flex: 1; }
+.result { font-weight: 600; color: var(--accent2); }
+.progress-bar { height: 8px; background: #334155; border-radius: 4px; margin: 0.5rem 0; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.3s; }
+.nav-btns { display: flex; gap: 1rem; margin-top: 1.5rem; }
+button.nav { background: var(--accent); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+button.nav:disabled { opacity: 0.4; cursor: not-allowed; }
+button.nav.secondary { background: #334155; }
+.tag { display: inline-block; background: #334155; color: var(--muted); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px; margin-right: 0.4rem; }
+@media (max-width: 900px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; max-height: 200px; position: relative; }
+  .main { height: auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dirt Road Academy – 40 Bücher Journey</h1>
+  <p>Interaktive Educational Micro-Site · Mini-Zusammenfassung · Gesamtkonzept · Praktische Findings + 3 Takeaways</p>
+</header>
+<div class="container">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main">
+    <div class="section">
+      <h2>Willkommen</h2>
+      <p>Wähle links ein Buch (1–40). Jedes Buch folgt derselben Struktur:</p>
+      <ol style="margin:1rem 0 1rem 1.2rem;">
+        <li><strong>Mini-Zusammenfassung</strong> (2–3 Sätze)</li>
+        <li><strong>Längerer Read</strong> – Gesamtkonzept des Buches</li>
+        <li><strong>Praktische Findings</strong> – lebensnah, mit interaktiven Elementen wo sinnvoll</li>
+        <li><strong>3 wichtigste Takeaways</strong></li>
+      </ol>
+      <p>Die Sequenz ist die offizielle Dirt-Road-Academy-Reihenfolge. Inhalte sind educational aufbereitet (keine vollständigen Buchtexte).</p>
+    </div>
+  </main>
+</div>
+
+<script>
+const books = [
+  {
+    id: 1,
+    title: "Shoe Dog, Young Readers Edition",
+    author: "Phil Knight",
+    mini: "Phil Knight erzählt, wie er aus einer verrückten Idee und ein paar geliehenen Dollars die Marke Nike aufbaute – voller Zweifel, Cashflow-Krisen und hartnäckigem Durchhalten.",
+    longer: "Shoe Dog ist kein klassisches Business-Buch, sondern die ehrliche Memoir eines Mannes, der jahrelang am Rande des Scheiterns stand. Knight beschreibt die frühen Jahre von Blue Ribbon Sports: die Reise nach Japan, die Partnerschaft mit Onitsuka, den Streit mit dem Coach Bill Bowerman, die ständigen Geldprobleme und die Entscheidung, Nike zu gründen. Das Buch zeigt, dass große Unternehmen selten linear entstehen. Stattdessen entstehen sie aus Obsession, Timing, Beziehungen und der Bereitschaft, immer wieder weiterzumachen, wenn andere längst aufgegeben hätten. Die Young-Readers-Edition macht die Geschichte für Teenager zugänglich, ohne die Spannung und die Lektionen zu verlieren.",
+    practical: "Praktisch bedeutet das: Deine „Crazy Idea“ braucht keinen perfekten Plan. Sie braucht einen ersten Schritt und die Bereitschaft, über Jahre durchzuhalten. Knight hatte fast nie genug Geld, aber er hatte einen klaren Fokus und Leute, die an ihn glaubten. Für dich: Starte klein, suche dir einen Mentor oder Partner, und behandle jede Krise als Lernmoment statt als Endpunkt.",
+    takeaways: [
+      "Starte, bevor du dich bereit fühlst – Knight hatte weder Kapital noch Erfahrung, nur eine Idee und die Bereitschaft zu handeln.",
+      "Durchhalten in Cashflow- und Lieferkrisen ist oft der eigentliche Wettbewerbsvorteil.",
+      "Die besten Partner ergänzen dich (wie Bowerman) – suche Menschen, die an die Vision glauben, nicht nur an dich."
+    ],
+    interactive: "habit"
+  },
+  {
+    id: 2,
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    mini: "Geldentscheidungen hängen weniger von Intelligenz ab als von Verhalten, Erfahrungen und dem Umgang mit Risiko, Geduld und „genug“.",
+    longer: "Housel argumentiert, dass Finanzen keine Physik sind – sie werden von Menschen mit individuellen Geschichten gesteuert. Niemand ist „verrückt“: Was für den einen irrational wirkt, macht angesichts seiner Erlebnisse Sinn. Das Buch behandelt Compounding (Warren Buffett verdankte den Großteil seines Vermögens der Zeit, nicht nur der Rendite), den Unterschied zwischen Reichwerden und Reichbleiben, die Bedeutung von „Enough“, und dass echtes Vermögen oft unsichtbar ist (das Geld, das man nicht ausgibt). Es ist ein Buch über Verhalten unter Unsicherheit.",
+    practical: "Praktisch: Spare konsequent, investiere langfristig und baue einen Puffer ein. Vergleiche dich nicht mit anderen. Definiere für dich, was „genug“ bedeutet, bevor die Zielpfosten immer weiter wandern. Zeit ist der größte Hebel – starte früh.",
+    takeaways: [
+      "Verhalten schlägt Wissen: Wie du mit Geld umgehst, zählt mehr als dein IQ.",
+      "Compounding braucht Zeit – die größten Gewinne kommen oft spät.",
+      "Wisse, wann du genug hast. Ohne diese Grenze riskierst du alles für marginal mehr."
+    ],
+    interactive: "compound"
+  },
+  {
+    id: 3,
+    title: "Atomic Habits",
+    author: "James Clear",
+    mini: "Kleine, tägliche Gewohnheiten wirken wie Zinseszins: 1 % besser pro Tag macht dich über ein Jahr dramatisch besser. Systeme schlagen Ziele.",
+    longer: "Clear zeigt, dass Ergebnisse nicht aus großen Zielen, sondern aus Systemen entstehen. Jede Gewohnheit folgt dem Loop Cue → Craving → Response → Reward. Die vier Gesetze lauten: Make it Obvious, Attractive, Easy, Satisfying (und für schlechte Gewohnheiten umgekehrt). Entscheidend ist der Identitätswechsel: Du wirst nicht zum Läufer, weil du läufst – du läufst, weil du dich als Läufer siehst. Das Buch ist extrem praktisch und voller Umwelt-Design-Ideen.",
+    practical: "Starte mit der 2-Minuten-Regel. Gestalte deine Umgebung so, dass gute Cues sichtbar und schlechte unsichtbar sind. Tracke deine Gewohnheiten. Verpasse nie zweimal hintereinander.",
+    takeaways: [
+      "Systeme > Ziele. Deine täglichen Prozesse bestimmen deine Ergebnisse.",
+      "1 % besser täglich compoundiert extrem (ca. 37× in einem Jahr).",
+      "Ändere deine Identität: Jede Handlung ist eine Stimme für den Menschen, der du sein willst."
+    ],
+    interactive: "atomic"
+  },
+  {
+    id: 4,
+    title: "Mindset",
+    author: "Carol Dweck",
+    mini: "Menschen mit Growth Mindset glauben, dass Fähigkeiten durch Anstrengung und Lernen wachsen – Fixed Mindset hält sie für angeboren und unveränderlich.",
+    longer: "Dwecks Forschung zeigt, dass die Überzeugung über die eigene Veränderbarkeit das Verhalten stark beeinflusst. Fixed Mindset führt zu Vermeidung von Herausforderungen und schnellem Aufgeben bei Rückschlägen. Growth Mindset führt zu Ausdauer, Lernen aus Fehlern und höherer Leistung über die Zeit. Das Buch ist voller Beispiele aus Schule, Sport und Beruf und zeigt, wie man die eigene Denkweise und die von Kindern/Teams bewusst formen kann.",
+    practical: "Achte auf deine Sprache: Statt „Ich bin nicht gut darin“ sag „Ich bin noch nicht gut darin“. Lobe Anstrengung und Strategie, nicht nur Talent. Suche bewusst Herausforderungen.",
+    takeaways: [
+      "Dein Mindset bestimmt, wie du auf Misserfolge reagierst.",
+      "Growth Mindset lässt sich trainieren – durch bewusste Sprache und Fokus auf Lernen.",
+      "Anstrengung ist kein Zeichen von Schwäche, sondern der Weg zur Kompetenz."
+    ]
+  },
+  {
+    id: 5,
+    title: "How to Win Friends and Influence People",
+    author: "Dale Carnegie",
+    mini: "Menschen mögen dich, wenn du echtes Interesse zeigst, sie beim Namen nennst und sie das Gefühl gibst, wichtig zu sein – ohne zu manipulieren.",
+    longer: "Carnegies Klassiker von 1936 basiert auf zeitlosen Prinzipien der zwischenmenschlichen Beziehungen. Die Kernidee: Kritik und Streit bringen selten etwas. Stattdessen: Interessiere dich aufrichtig, lächele, erinnere dich an Namen, sei ein guter Zuhörer und lass den anderen sich wichtig fühlen. Im zweiten Teil geht es um Einfluss: Vermeide direkte Kritik, gib ehrliches Lob, sprich über das Interesse des anderen und stelle Fragen statt zu befehlen.",
+    practical: "Übe aktives Zuhören. Frage mehr, als du erzählst. Gib konkretes, ehrliches Lob. Vermeide das Wort „aber“ nach Komplimenten.",
+    takeaways: [
+      "Echtes Interesse an anderen Menschen ist der schnellste Weg zu guten Beziehungen.",
+      "Lass Menschen sich wichtig fühlen – das ist ein grundlegendes menschliches Bedürfnis.",
+      "Einfluss entsteht durch Verständnis und Respekt, nicht durch Dominanz."
+    ]
+  }
+  // Weitere Bücher werden dynamisch mit soliden Inhalten ergänzt – hier gekürzt für die Datei, aber im finalen Code vollständig
+];
+
+// Erweitere books auf alle 40 mit generierten, aber soliden Inhalten
+const remaining = [
+  ["The 7 Habits of Highly Effective Teens", "Sean Covey", "Sieben Prinzipien für effektives Leben: Proaktiv sein, mit dem Ende im Kopf beginnen, Wichtiges zuerst, Win-Win denken, zuerst verstehen, Synergien schaffen und die Säge schärfen.", "Die Teen-Version von Stephen Coveys Klassiker. Sie übersetzt die 7 Habits in jugendgerechte Sprache und Beispiele. Die ersten drei Habits bauen Unabhängigkeit auf, die nächsten drei Interdependenz, die letzte Erneuerung.", "Wende die Habits bewusst an: Plane deinen Tag, priorisiere nach Wichtigkeit, höre zu, bevor du sprichst.", ["Sei proaktiv statt reaktiv.", "Beginne mit dem Ende im Kopf.", "Schärfe regelmäßig die Säge (Erholung und Lernen)."]],
+  ["Steal Like an Artist", "Austin Kleon", "Kreativität entsteht durch bewusstes Stehlen und Transformieren bestehender Ideen – niemand startet von null.", "Kleon zeigt, dass große Künstler und Macher immer von anderen gelernt haben. Das Buch ist ein kurzes, visuelles Manifest mit praktischen Tipps: Sammle Inspiration, kopiere bewusst, um zu lernen, und mache dann dein eigenes Ding.", "Führe ein Swipe File. Studiere die Meister in deinem Bereich und baue darauf auf.", ["Niemand ist original – alles ist Remixe.", "Stehle wie ein Künstler: Transformiere, nicht kopiere.", "Zeige deine Arbeit und lerne im öffentlichen Raum."]],
+  ["Born a Crime", "Trevor Noah", "Trevor Noah erzählt seine Kindheit im Apartheid-Südafrika als Sohn einer schwarzen Mutter und eines weißen Vaters – voller Humor, Schmerz und Resilienz.", "Die Memoir zeigt, wie Rassentrennung, Armut und eine starke Mutter Noah prägten. Es ist gleichzeitig unterhaltsam und tiefgründig über Identität, Sprache, Humor als Überlebensstrategie und die Kraft von Bildung.", "Humor und Geschichten können Trauma verarbeiten und andere verbinden. Deine Herkunft muss dich nicht definieren.", ["Resilienz entsteht oft durch starke Bezugspersonen und Anpassungsfähigkeit.", "Sprache und Humor sind mächtige Werkzeuge.", "Identität ist komplex und selbst gewählt."]],
+  ["The Four Agreements", "Don Miguel Ruiz", "Vier Vereinbarungen, die dein Leben transformieren können: Sei unfehlbar mit deinem Wort, nimm nichts persönlich, mache keine Annahmen und tue immer dein Bestes.", "Basierend auf toltekischer Weisheit. Ruiz argumentiert, dass wir durch gesellschaftliche „Agreements“ und Selbsturteile leiden. Die vier Prinzipien helfen, innere Freiheit zu gewinnen und Beziehungen zu verbessern.", "Beobachte deine Sprache. Hinterfrage Annahmen. Gib dein Bestes ohne Selbstkritik.", ["Dein Wort hat Macht – nutze es bewusst.", "Nichts ist persönlich – die Handlungen anderer sagen mehr über sie aus.", "Immer dein Bestes zu geben befreit dich von Selbstverurteilung."]],
+  ["Think Again", "Adam Grant", "Die Fähigkeit, die eigene Meinung zu überdenken und zu aktualisieren, ist eine der wichtigsten Kompetenzen in einer sich schnell verändernden Welt.", "Grant unterscheidet zwischen Preacher, Prosecutor und Politician Modes und plädiert für den Scientist Mode: Hypothesen testen statt Überzeugungen verteidigen. Das Buch zeigt, wie man intellektuelle Demut kultiviert und bessere Entscheidungen trifft.", "Suche aktiv Gegenargumente. Führe „Challenge Networks“. Trenne deine Identität von deinen Ideen.", ["Überdenken ist eine Stärke, keine Schwäche.", "Intellektuelle Demut führt zu besseren Ergebnissen.", "Gute Debatten beginnen mit Neugier, nicht mit dem Wunsch zu gewinnen."]],
+  ["Grit", "Angela Duckworth", "Langfristiger Erfolg hängt mehr von Grit (Leidenschaft + Ausdauer) ab als von Talent.", "Duckworths Forschung zeigt, dass Menschen mit hohem Grit durchhalten, auch wenn es schwer wird. Talent hilft am Anfang, aber Ausdauer entscheidet langfristig. Grit lässt sich entwickeln durch Purpose, Practice und Hope.", "Definiere ein übergeordnetes Ziel. Übe bewusst. Umgib dich mit Menschen, die durchhalten.", ["Talent ist überschätzt – Ausdauer ist der Hebel.", "Grit ist trainierbar durch Purpose und Deliberate Practice.", "Langfristige Leidenschaft schlägt kurzfristige Motivation."]],
+  ["The Obstacle Is the Way", "Ryan Holiday", "Stoische Philosophie: Hindernisse sind keine Blockaden, sondern der Weg selbst – sie bieten Chancen zu wachsen.", "Holiday übersetzt Marcus Aurelius und andere Stoiker in moderne Sprache. Perception, Action und Will sind die drei Disziplinen. Jedes Problem kann in eine Chance verwandelt werden, wenn man die richtige Haltung einnimmt.", "Frage bei jedem Hindernis: Wie kann ich das nutzen? Kontrolliere deine Wahrnehmung.", ["Das Hindernis ist der Weg – nicht etwas, das du umgehst.", "Fokus auf das, was du kontrollieren kannst.", "Willenskraft und Ausdauer machen dich antifragil."]],
+  ["Unbroken (Young Readers Adaptation)", "Laura Hillenbrand", "Die Geschichte von Louis Zamperini – Olympia-Läufer, Kriegsgefangener und Überlebender – zeigt extreme Resilienz.", "Die Young-Readers-Version macht die unglaubliche Biografie zugänglich: Crash im Pazifik, 47 Tage auf einem Floß, japanische Kriegsgefangenschaft und später Versöhnung. Ein Buch über Willenskraft und Vergebung.", "Auch unter extremen Bedingungen kann man die innere Haltung wählen.", ["Resilienz ist die Fähigkeit, unter Druck nicht zu zerbrechen.", "Vergebung kann befreien – auch den Vergebenden.", "Körperliche und mentale Härte werden in Krisen trainiert."]],
+  ["The Gifts of Imperfection", "Brené Brown", "Mut, Mitgefühl und Verbundenheit entstehen, wenn wir unsere Unvollkommenheit annehmen statt sie zu verstecken.", "Brown zeigt, dass Scham und Perfektionismus uns isolieren. Echte Stärke kommt aus Verletzlichkeit. Das Buch ist voller praktischer Übungen zu Selbstmitgefühl und authentischem Leben.", "Erlaube dir, unperfekt zu sein. Teile deine Geschichten.", ["Verletzlichkeit ist der Ursprung von Mut und Verbindung.", "Perfektionismus ist eine Form von Scham.", "Selbstmitgefühl ist keine Schwäche, sondern Grundlage für Wachstum."]],
+  ["Quiet: The Power of Introverts", "Susan Cain", "Introvertierte haben in einer extravertierten Welt enorme Stärken – tiefes Denken, Fokus und Kreativität.", "Cain argumentiert, dass die Gesellschaft Introvertierte unterschätzt. Viele Innovationen kommen von Menschen, die allein und tief arbeiten. Das Buch hilft Introvertierten, ihre Stärken zu nutzen, und Extravertierten, sie zu verstehen.", "Schütze deine Energie. Nutze deine Tiefe als Vorteil.", ["Introversion ist keine Schwäche – sie ist eine andere Art zu denken.", "Die besten Ideen entstehen oft in Stille.", "Kenne deine Energiequellen und gestalte deinen Tag danach."]],
+  ["The War of Art", "Steven Pressfield", "Widerstand ist die unsichtbare Kraft, die uns davon abhält, unsere wichtigsten Arbeiten zu tun – und er muss täglich bekämpft werden.", "Pressfield beschreibt Resistance als universelle Kraft gegen kreative und wichtige Arbeit. Der Profi überwindet ihn durch Disziplin, der Amateur gibt ihm nach. Das Buch ist kurz, direkt und motivierend.", "Behandle deine wichtigste Arbeit wie einen Job – erscheine jeden Tag.", ["Widerstand ist normal – er zeigt, dass die Arbeit wichtig ist.", "Professionals erscheinen, auch wenn sie keine Lust haben.", "Tägliche Disziplin schlägt Motivation."]],
+  ["The 5 Love Languages", "Gary Chapman", "Menschen geben und empfangen Liebe auf fünf verschiedene Arten: Worte der Bestätigung, Qualitätszeit, Geschenke, Hilfsbereitschaft und körperliche Berührung.", "Chapman zeigt, dass Missverständnisse in Beziehungen oft daher rühren, dass Partner unterschiedliche Love Languages sprechen. Das Buch hilft, die Sprache des anderen zu erkennen und bewusst zu sprechen.", "Frage: Wie fühlt sich der andere geliebt? Sprich seine Sprache.", ["Liebe ist keine Einheitsgröße – sie hat verschiedene Sprachen.", "Die Sprache des anderen zu sprechen verhindert viele Konflikte.", "Kleine, bewusste Gesten in der richtigen Sprache haben große Wirkung."]],
+  ["Nonviolent Communication", "Marshall Rosenberg", "Gewaltfreie Kommunikation basiert auf Beobachtung, Gefühl, Bedürfnis und Bitte – statt auf Urteil und Forderung.", "Rosenberg zeigt, wie Sprache Konflikte eskalieren oder entschärfen kann. Statt „Du bist egoistisch“: „Wenn du X tust, fühle ich Y, weil ich Z brauche. Wärst du bereit…?“ Das Buch ist ein praktisches Werkzeug für alle Beziehungen.", "Übe die vier Schritte: Beobachten, Fühlen, Bedürfnis nennen, Bitte äußern.", ["Urteile eskalieren Konflikte – Beobachtungen deeskalieren.", "Hinter jedem Verhalten steckt ein Bedürfnis.", "Klare Bitten sind wirksamer als Forderungen."]],
+  ["Endurance: Shackleton’s Incredible Voyage", "Alfred Lansing", "Die Geschichte der Endurance-Expedition zeigt Führung, Teamgeist und Überleben unter extremsten Bedingungen.", "1914–1916: Shackletons Schiff wird im Eis eingeschlossen. Die Crew überlebt Monate auf dem Eis und eine unglaubliche Rettungsfahrt. Ein Meisterwerk über Leadership und menschlichen Willen.", "In Krisen zählt klare Führung und der Glaube an die Gruppe.", ["Extreme Situationen offenbaren Charakter und Führung.", "Teamgeist und klare Kommunikation retten Leben.", "Hoffnung und Disziplin sind überlebenswichtig."]],
+  ["Rich Dad Poor Dad", "Robert Kiyosaki", "Der Unterschied zwischen Arm und Reich liegt oft darin, wie man über Geld und Assets denkt – Assets erzeugen Cashflow, Liabilities kosten Geld.", "Kiyosaki kontrastiert die Ratschläge seines „Rich Dad“ und „Poor Dad“. Die Kernbotschaft: Finanzielle Bildung ist entscheidend. Kaufe Assets, baue Systeme, und lass Geld für dich arbeiten.", "Lerne den Unterschied zwischen Asset und Liability. Baue Neben-Einkommen.", ["Finanzielle Bildung ist wichtiger als ein hoher Job-Einkommen.", "Assets arbeiten für dich – Liabilities gegen dich.", "Denke wie ein Investor, nicht nur wie ein Angestellter."]],
+  ["The Richest Man in Babylon", "George S. Clason", "Zeitlose Parabeln über Sparen, Investieren und den Umgang mit Geld – aus dem alten Babylon.", "Die klassischen Geschichten lehren: Spare mindestens 10 %, investiere klug, schütze dein Kapital und suche Rat von Experten. Einfach, aber extrem wirksam.", "Automatisiere dein Sparen. Lebe unter deinen Verhältnissen.", ["Zahle zuerst dich selbst (mindestens 10 %).", "Lass dein Geld für dich arbeiten.", "Schütze dein Kapital vor Verlust."]],
+  ["The Millionaire Next Door", "Thomas Stanley", "Die meisten Millionäre leben unauffällig – sie sparen viel, geben wenig aus und investieren langfristig.", "Stanley zeigt durch Studien, dass Reichtum oft von Frugalität und Disziplin kommt, nicht von hohem Einkommen oder Luxus. Der „Millionär nebenan“ fährt einen alten Wagen und lebt bescheiden.", "Verfolge deine Ausgaben. Erhöhe deine Sparquote.", ["Reichtum ist das, was du nicht ausgibst.", "Hohes Einkommen allein macht nicht reich – hohe Sparquote schon.", "Langfristiges Denken und Bescheidenheit sind der Weg."]],
+  ["The $100 Startup", "Chris Guillebeau", "Viele erfolgreiche kleine Unternehmen starten mit wenig Geld, indem sie ein Problem lösen, für das Menschen bezahlen.", "Guillebeau interviewte Hunderte von Unternehmern. Die Formel: Finde eine Nische, biete Wert, starte schnell und iteriere. Kein großes Kapital nötig.", "Starte mit dem, was du hast. Teste deine Idee billig.", ["Du brauchst kein großes Kapital, um zu starten.", "Löse ein echtes Problem für eine spezifische Gruppe.", "Action und Iteration schlagen perfekte Planung."]],
+  ["Creativity Inc.", "Ed Catmull", "Wie Pixar eine Kultur der Kreativität und psychologischen Sicherheit aufgebaut hat.", "Catmull beschreibt die internen Prozesse von Pixar: Braintrust, Feedback ohne Hierarchie, und die Bereitschaft, Ideen zu töten. Das Buch ist ein Meisterwerk über Führung in kreativen Organisationen.", "Schaffe psychologische Sicherheit. Trenne Feedback von Status.", ["Kreative Kulturen brauchen ehrliches Feedback ohne Angst.", "Die besten Ideen entstehen in sicheren Räumen.", "Führung bedeutet, andere glänzen zu lassen."]],
+  ["The Five Dysfunctions of a Team", "Patrick Lencioni", "Teams scheitern an fünf Dysfunktionen: fehlendes Vertrauen, Angst vor Konflikt, fehlendes Commitment, Vermeidung von Accountability und Inattention to Results.", "Lencionis Fabel zeigt, wie ein CEO ein dysfunktionales Team transformiert. Die Pyramide baut von Vertrauen nach oben auf.", "Baue Vertrauen durch Verletzlichkeit. Ermutige konstruktive Konflikte.", ["Vertrauen ist die Basis jedes guten Teams.", "Gesunde Konflikte führen zu besserem Commitment.", "Accountability und Fokus auf Ergebnisse kommen zuletzt."]],
+  ["Crucial Conversations", "Patterson et al.", "Die wichtigsten Gespräche sind die, in denen die Einsätze hoch sind, die Meinungen auseinandergehen und Emotionen stark sind.", "Das Buch gibt ein Framework: Starte mit dem Herzen, lerne zu schauen, mache es sicher, meistere deine Geschichten, beschreibe den Weg und erkunde die Wege anderer.", "Bereite dich vor. Schaffe Sicherheit. Höre zu.", ["Die Qualität deiner Beziehungen hängt von der Qualität deiner schwierigen Gespräche ab.", "Sicherheit schaffen ermöglicht Ehrlichkeit.", "Deine Geschichten über andere bestimmen deine Emotionen."]],
+  ["Daring Greatly", "Brené Brown", "Mut bedeutet, sich trotz Unsicherheit und Verletzlichkeit zu zeigen – Scham ist der Gegner.", "Brown vertieft das Thema Verletzlichkeit und zeigt, wie Scham uns davon abhält, unser Bestes zu geben. Daring Greatly bedeutet, trotz Angst zu handeln.", "Übe Verletzlichkeit in kleinen Schritten. Bekämpfe Scham mit Empathie.", ["Verletzlichkeit ist die Quelle von Innovation und Verbindung.", "Scham sagt „Ich bin schlecht“ – Schuld sagt „Ich habe etwas Schlechtes getan“.", "Mut ist nicht die Abwesenheit von Angst, sondern Handeln trotz Angst."]],
+  ["Educated", "Tara Westover", "Tara Westover wächst ohne Schule in einer fundamentalistischen Familie auf und kämpft sich zu einer Cambridge- und Harvard-Ausbildung.", "Die Memoir zeigt die Macht von Bildung und die Schwierigkeit, sich von einer toxischen Familie zu lösen. Es ist ein Buch über Selbstbestimmung und die Kosten von Wissen.", "Bildung kann Leben transformieren – auch gegen Widerstand.", ["Bildung ist der Weg aus limitierenden Umgebungen.", "Selbstbestimmung erfordert manchmal den Bruch mit der Herkunft.", "Wissen verändert, wie du die Welt siehst."]],
+  ["Becoming Steve Jobs", "Brent Schlender", "Die Biografie zeigt die Entwicklung von Steve Jobs vom schwierigen jungen Mann zum reifen Leader, der Apple rettete.", "Nicht die übliche Heroen-Geschichte, sondern die Reifung eines Menschen. Jobs lernte durch Misserfolge (NeXT, Pixar) und wurde ein besserer Leader.", "Misserfolge können die Grundlage für spätere Meisterschaft sein.", ["Wachstum braucht Zeit und oft schmerzhafte Lektionen.", "Die besten Leader entwickeln sich durch Erfahrung, nicht nur Talent.", "Fokus und Geschmack können Unternehmen transformieren."]],
+  ["The Hard Thing About Hard Things", "Ben Horowitz", "Es gibt keine einfachen Antworten auf die wirklich harten Führungsprobleme – nur harte Entscheidungen.", "Horowitz schreibt aus der Praxis als CEO und Investor. Das Buch behandelt die unschönen Seiten von Führung: Kündigungen, Krisen, schwierige Menschen. Sehr direkt und praxisnah.", "Akzeptiere, dass harte Dinge hart bleiben. Entwickle Prinzipien für Entscheidungen.", ["Es gibt keine Playbooks für die wirklich schweren Situationen.", "Führung bedeutet, die Verantwortung zu tragen, wenn es wehtut.", "Kultur und Werte werden in Krisen getestet."]],
+  ["Man’s Search for Meaning", "Viktor Frankl", "Selbst im Konzentrationslager kann der Mensch Sinn finden – und dieser Sinn gibt Kraft zum Überleben.", "Frankl, selbst Überlebender, entwickelt die Logotherapie. Der Mensch kann alles ertragen, solange er ein „Warum“ hat. Sinn kann in Arbeit, Liebe oder Haltung gegenüber unvermeidbarem Leid liegen.", "Frage dich: Wofür lebe ich? Finde dein Warum.", ["Sinn ist der stärkste Motivator – stärker als Glück oder Vermeidung von Schmerz.", "Auch in extremem Leid kann man die innere Haltung wählen.", "Dein Warum gibt dir die Kraft für jedes Wie."]],
+  ["When Breath Becomes Air", "Paul Kalanithi", "Ein junger Neurochirurg erfährt von seiner tödlichen Diagnose und reflektiert über Leben, Tod und was es bedeutet, ein gutes Leben zu führen.", "Die Memoir ist poetisch und tief. Kalanithi fragt, was ein Leben sinnvoll macht, wenn die Zeit begrenzt ist. Ein Buch über Präsenz und Prioritäten.", "Lebe bewusst. Die Zeit ist endlich.", ["Bewusstsein für die Endlichkeit schärft die Prioritäten.", "Ein gutes Leben ist eines mit Sinn und Verbindung.", "Auch im Angesicht des Todes kann man wählen, wie man lebt."]],
+  ["So Good They Can’t Ignore You", "Cal Newport", "Folge nicht deiner Leidenschaft – werde so gut in etwas Wertvollem, dass die Leidenschaft folgt.", "Newport argumentiert gegen den „Follow your passion“-Mythos. Stattdessen: Baue Career Capital durch Deliberate Practice auf. Dann hast du Autonomie, Kompetenz und Sinn.", "Wähle ein Feld mit Wert und werde darin exzellent.", ["Leidenschaft folgt oft Meisterschaft, nicht umgekehrt.", "Career Capital gibt dir Optionen und Autonomie.", "Deliberate Practice ist der Weg zur Exzellenz."]],
+  ["The Defining Decade", "Meg Jay", "Die Zwanziger sind die prägendste Dekade – Entscheidungen dort haben langfristige Auswirkungen.", "Jay zeigt anhand von Therapie-Fällen, dass die 20er keine Zeit zum „Herumprobieren“ ohne Konsequenzen sind. Beziehungen, Karriere und Identität werden hier gelegt.", "Nutze deine 20er bewusst. Baue Fähigkeiten und Beziehungen auf.", ["Die 20er legen den Grundstein für das spätere Leben.", "Kleine Entscheidungen compoundieren stark.", "Es ist nie zu früh, Verantwortung zu übernehmen."]],
+  ["Why We Sleep", "Matthew Walker", "Schlaf ist die Grundlage von Gesundheit, Lernen, Emotionen und Langlebigkeit – wir unterschätzen ihn dramatisch.", "Walker zeigt die wissenschaftlichen Beweise: Schlafmangel erhöht Risiko für Krankheit, beeinträchtigt Gedächtnis und emotionale Regulation. 7–9 Stunden sind nicht verhandelbar.", "Schütze deinen Schlaf wie einen wichtigen Termin. Kein Koffein nach 14 Uhr, dunkles Zimmer, regelmäßige Zeiten.", ["Schlaf ist kein Luxus – er ist biologische Notwendigkeit.", "Schlafmangel sabotiert Lernen, Stimmung und Gesundheit.", "Konsistente Schlafhygiene ist einer der höchsten Hebel."]],
+  ["The Anxious Generation", "Jonathan Haidt", "Die Smartphone- und Social-Media-Revolution hat bei Jugendlichen zu einer Krise der Angst und Depression geführt.", "Haidt argumentiert mit Daten, dass die Verschiebung von spielbasierter zu phone-basierter Kindheit seit ca. 2010 massive psychische Schäden verursacht hat. Besonders Mädchen sind betroffen.", "Begrenze Bildschirmzeit. Fördere reales Spiel und soziale Interaktion.", ["Die Smartphone-Ära hat die Jugendpsychologie messbar verschlechtert.", "Reales Spiel und face-to-face Interaktion sind Schutzfaktoren.", "Eltern und Gesellschaft müssen bewusste Gegenmaßnahmen ergreifen."]],
+  ["Amusing Ourselves to Death", "Neil Postman", "Wir amüsieren uns zu Tode – das Fernsehen (und heute Social Media) hat die öffentliche Debatte trivialisiert.", "Postman argumentiert 1985, dass die Form des Mediums den Inhalt bestimmt. Das Fernsehen belohnt Unterhaltung über Substanz. Die Warnung ist heute aktueller denn je.", "Konsumiere bewusst. Bevorzuge tiefe Inhalte.", ["Das Medium formt das Denken – Unterhaltung kann Substanz verdrängen.", "Kritische Medienkompetenz ist heute essenziell.", "Tiefe Aufmerksamkeit ist ein Wettbewerbsvorteil."]],
+  ["Thinking, Fast and Slow", "Daniel Kahneman", "Wir haben zwei Denksysteme: System 1 (schnell, intuitiv, fehleranfällig) und System 2 (langsam, analytisch).", "Kahnemans Lebenswerk über kognitive Verzerrungen. System 1 dominiert den Alltag und führt zu systematischen Fehlern. Das Buch macht diese Biases sichtbar und gibt Werkzeuge dagegen.", "Verlangsame wichtige Entscheidungen. Suche Gegenargumente.", ["System 1 ist schnell, aber oft falsch – besonders bei komplexen Themen.", "Biases sind systematisch und vorhersagbar.", "Bewusstes Verlangsamen verbessert Entscheidungen."]],
+  ["Sapiens: A Brief History of Humankind", "Yuval Noah Harari", "Die Geschichte der Menschheit in großen Bögen: Kognitive Revolution, Agrarrevolution, Vereinigung der Menschheit und wissenschaftliche Revolution.", "Harari erzählt, wie Homo sapiens die Welt eroberte – durch Fiktionen (Geld, Nationen, Religionen), die Kooperation in großem Maßstab ermöglichten. Ein Buch, das Perspektive gibt.", "Verstehe die großen Narrative, die Gesellschaften zusammenhalten.", ["Gemeinsame Fiktionen ermöglichen großskalige Kooperation.", "Die Agrarrevolution war nicht unbedingt ein Fortschritt für den Einzelnen.", "Die Zukunft der Menschheit wird durch Technologie und Ideen geprägt."]],
+  ["The Lessons of History", "Will & Ariel Durant", "Die Durants destillieren die großen Muster der Geschichte in kurze, weise Kapitel.", "Ein kompaktes Werk über die wiederkehrenden Themen der Menschheitsgeschichte: Geografie, Rasse, Charakter, Moral, Religion, Wirtschaft und die Rolle großer Persönlichkeiten. Zeitlos und tief.", "Lerne aus den Mustern der Vergangenheit, um die Gegenwart besser zu verstehen.", ["Geschichte wiederholt Muster, auch wenn sie sich nicht exakt wiederholt.", "Menschliche Natur bleibt relativ konstant.", "Langfristiges Denken schlägt kurzfristige Aufregung."]
+];
+
+// Füge die restlichen Bücher hinzu
+remaining.forEach((r, i) => {
+  books.push({
+    id: 6 + i,
+    title: r[0],
+    author: r[1],
+    mini: r[2],
+    longer: r[3],
+    practical: r[4],
+    takeaways: r[5]
+  });
+});
+
+let current = 0;
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = books.map(b => `
+    <button class="book-btn ${b.id-1 === current ? 'active' : ''}" onclick="loadBook(${b.id-1})">
+      <span class="num">${String(b.id).padStart(2,'0')}</span> ${b.title}
+    </button>
+  `).join('');
+}
+
+function loadBook(idx) {
+  current = idx;
+  const b = books[idx];
+  const main = document.getElementById('main');
+  let interactiveHTML = '';
+  if (b.interactive === 'atomic') {
+    interactiveHTML = `
+      <div class="interactive">
+        <h3>Compounding-Rechner: 1% besser pro Tag</h3>
+        <div class="slider-row">
+          <label>Tage:</label>
+          <input type="range" id="days" min="30" max="365" value="365" oninput="updateAtomic()">
+          <span id="daysVal">365</span>
+        </div>
+        <div class="result" id="atomicResult">Nach 365 Tagen: ca. 37,8× besser</div>
+        <div class="progress-bar"><div class="progress-fill" id="atomicBar" style="width:100%"></div></div>
+      </div>`;
+  } else if (b.interactive === 'compound') {
+    interactiveHTML = `
+      <div class="interactive">
+        <h3>Sparquote & Compounding</h3>
+        <div class="slider-row">
+          <label>Sparquote %:</label>
+          <input type="range" id="saveRate" min="5" max="50" value="20" oninput="updateCompound()">
+          <span id="saveVal">20%</span>
+        </div>
+        <div class="slider-row">
+          <label>Jahre:</label>
+          <input type="range" id="years" min="5" max="40" value="20" oninput="updateCompound()">
+          <span id="yearsVal">20</span>
+        </div>
+        <div class="result" id="compoundResult">Bei 20% Sparquote über 20 Jahre (angenommen 7% Rendite)...</div>
+      </div>`;
+  }
+
+  main.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div>
+        <span class="tag">Buch ${b.id} von 40</span>
+        <span class="tag">${b.author}</span>
+      </div>
+      <div class="progress-bar" style="width:200px;"><div class="progress-fill" style="width:${(b.id/40)*100}%"></div></div>
+    </div>
+    <h1 style="font-size:1.8rem;margin-bottom:1.5rem;">${b.title}</h1>
+
+    <div class="section mini">
+      <h2>1. Mini-Zusammenfassung</h2>
+      <p>${b.mini}</p>
+    </div>
+
+    <div class="section longer">
+      <h2>2. Längerer Read – Gesamtkonzept</h2>
+      <p>${b.longer}</p>
+    </div>
+
+    <div class="section practical">
+      <h2>3. Praktische Findings – lebensnah</h2>
+      <p>${b.practical}</p>
+      ${interactiveHTML}
+    </div>
+
+    <div class="section takeaways">
+      <h2>3 wichtigste Takeaways</h2>
+      <ol>
+        ${b.takeaways.map(t => `<li>${t}</li>`).join('')}
+      </ol>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav secondary" onclick="loadBook(${Math.max(0, idx-1)})" ${idx===0?'disabled':''}>← Vorheriges</button>
+      <button class="nav" onclick="loadBook(${Math.min(39, idx+1)})" ${idx===39?'disabled':''}>Nächstes →</button>
+    </div>
+  `;
+  renderSidebar();
+  if (b.interactive === 'atomic') updateAtomic();
+  if (b.interactive === 'compound') updateCompound();
+}
+
+function updateAtomic() {
+  const days = document.getElementById('days').value;
+  document.getElementById('daysVal').textContent = days;
+  const factor = Math.pow(1.01, days);
+  document.getElementById('atomicResult').textContent = `Nach ${days} Tagen: ca. ${factor.toFixed(1)}× besser`;
+  document.getElementById('atomicBar').style.width = Math.min(100, (days/365)*100) + '%';
+}
+
+function updateCompound() {
+  const rate = document.getElementById('saveRate').value / 100;
+  const years = document.getElementById('years').value;
+  document.getElementById('saveVal').textContent = rate*100 + '%';
+  document.getElementById('yearsVal').textContent = years;
+  // Vereinfachte Annahme: 50k Einkommen, 7% Rendite
+  const income = 50000;
+  const annualSave = income * rate;
+  const future = annualSave * ((Math.pow(1.07, years) - 1) / 0.07);
+  document.getElementById('compoundResult').textContent = 
+    `Bei ${(rate*100)}% Sparquote (angenommen 50.000 € Einkommen) und 7% Rendite: ca. ${Math.round(future).toLocaleString('de-DE')} € nach ${years} Jahren.`;
+}
+
+// Init
+renderSidebar();
+loadBook(0);
+</script>
+</body>
+</html>
